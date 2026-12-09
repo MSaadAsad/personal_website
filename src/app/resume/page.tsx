@@ -32,18 +32,23 @@ export default function ResumePage() {
 
             <div className="space-y-4">
               <h3 className="font-mono text-[0.65rem] text-concrete-700 tracking-[0.25em]">
-                SKILLS
+                SKILLS AND INTERESTS
               </h3>
               <div className="space-y-3 font-serif text-sm text-concrete-800">
                 <div>
-                  <span className="font-mono text-concrete-900">Skills:</span> ML, AI
+                  <span className="block font-mono text-concrete-900">Skills</span> ML, AI
                   Agents, Deep Learning, Bayesian Modeling, Distributed Systems,
                   Backend Engineering, Knowledge Graphs
                 </div>
                 <div>
-                  <span className="font-mono text-concrete-900">Coding:</span> Python,
+                  <span className="block font-mono text-concrete-900">Coding</span> Python,
                   PyTorch, Transformers, OpenAI Agents SDK, MCP, PyMC, Scikit-Learn,
                   TypeScript, Django, Neo4j
+                </div>
+                <div>
+                  <span className="block font-mono text-concrete-900">Research Interests</span>
+                  Neurosymbolic AI, Formal Reasoning, Mechanistic Interpretability,
+                  Probabilistic Modeling
                 </div>
               </div>
             </div>
@@ -67,15 +72,15 @@ export default function ResumePage() {
                     </Link>
                   </p>
                   <p className="font-serif text-base text-concrete-800">
-                    B.Sc Computational Sciences: Applied Computer Science and
-                    Artificial Intelligence | GPA: 3.71
+                    B.Sc. Computational Sciences, Applied Computer Science and
+                    Artificial Intelligence | GPA 3.71/4.00
                   </p>
                   <ul className="list-disc pl-5 font-serif text-sm text-concrete-700 space-y-1 mt-2">
                     <li>
-                      Courses: Machine Learning, Artificial Intelligence, Deep Learning,
-                      Bayesian Inference, Statistics, Linear Algebra, Single and
-                      Multivariable Calculus, Data Structures and Algorithms, Software
-                      Engineering.
+                      Courses include Machine Learning, Artificial Intelligence,
+                      Deep Learning, Bayesian Statistics, Probability &amp; Statistics,
+                      Linear Algebra, Calculus, Formal Analyses (Logic &amp; Discrete
+                      Math), Data Structures &amp; Algorithms, Software Engineering.
                     </li>
                   </ul>
                 </div>
@@ -101,9 +106,8 @@ export default function ResumePage() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        TaxGPT YC S24
-                      </Link>{' '}
-                      (Research and Engineering Team)
+                        TaxGPT (Y Combinator S24)
+                      </Link>
                     </p>
                     <p className="font-serif text-base text-concrete-800">
                       Research Scientist
@@ -122,11 +126,9 @@ export default function ResumePage() {
                     processing 250,000 queries annually.
                   </li>
                   <li>
-                    Architected the core agent powering TaxGPT Cowork, enabling
-                    end-to-end workflows through document analysis, browser and
-                    desktop automation, and MCP-based integrations with external
-                    tools and data sources; reduced LLM inference costs by
-                    approximately 80%.
+                    Architected the core agent for TaxGPT Cowork, uniting document
+                    analysis, browser/desktop automation, and MCP tool integrations.
+                    Reduced LLM inference costs by approximately 80%.
                   </li>
                   <li>
                     Developed{' '}
@@ -138,14 +140,20 @@ export default function ResumePage() {
                     >
                       Agent Andrew
                     </Link>
-                    , an autonomous tax-return reviewer analyzing filings up to 500
-                    pages to identify potential errors and missed deductions.
+                    , an autonomous reviewer auditing returns up to 500 pages for
+                    errors and missed deductions.
                   </li>
                   <li>
                     Built automated evaluation infrastructure for production LLM
                     agents, combining end-to-end benchmarks, structured execution
                     traces, agent-as-judge scoring, and regression tests to identify
                     failures and compare model architectures.
+                  </li>
+                  <li>
+                    Engineered an IRS-approved e-filing rule engine translating
+                    written tax instructions into executable calculation dependency
+                    graphs with cross-form regression checks, validated against the
+                    IRS Assurance Testing System.
                   </li>
                 </ul>
               </div>
@@ -174,8 +182,7 @@ export default function ResumePage() {
                   </li>
                   <li>
                     Trained ResNet-18/34/50 on ImageNet-1k and GPT-2 on FineWeb,
-                    optimizing 8×A100 FFCV pipelines for high-throughput
-                    experimentation.
+                    optimizing 8×A100 FFCV pipelines.
                   </li>
                 </ul>
               </div>
@@ -254,7 +261,7 @@ export default function ResumePage() {
                       </Link>
                     </p>
                     <p className="font-serif text-sm text-concrete-800">
-                      Benchmarked JevK5, a Jev-like, decision-tuned Qwen3.5-4B model,
+                      Benchmarked JevK5, an open-weight, decision-tuned Qwen3.5-4B model,
                       against its base model on synthetic relational tasks, observing
                       72.7% versus 60.3% accuracy on two-hop reasoning with 25 premises.
                     </p>
