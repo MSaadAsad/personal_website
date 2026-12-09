@@ -254,7 +254,7 @@ export default function ResumePage() {
                   <div>
                     <p className="font-mono text-base text-concrete-900">
                       <Link
-                        href="/writing/looped-system-1-models"
+                        href="/writing/loop-models-part-1"
                         className="text-[#0000EE] hover:underline underline-offset-4"
                       >
                         Looped System 1 Models

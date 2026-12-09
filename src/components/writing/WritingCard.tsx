@@ -1,6 +1,6 @@
 import { BrutalistCard } from '@/components/ui/BrutalistCard';
 import { WritingFrontmatter } from '@/types/content';
-import { cn } from '@/lib/utils';
+import { cn, formatDate } from '@/lib/utils';
 
 export function WritingCard({ post }: { post: WritingFrontmatter }) {
   const categoryStyles = {
@@ -34,7 +34,7 @@ export function WritingCard({ post }: { post: WritingFrontmatter }) {
           </p>
         </div>
         <div className="flex items-center gap-3 shrink-0 font-mono text-[0.65rem] text-concrete-700 tracking-wider">
-          <span>{post.date}</span>
+          <span>{formatDate(post.date)}</span>
           {post.readingTime && <span>{post.readingTime} min</span>}
         </div>
       </div>

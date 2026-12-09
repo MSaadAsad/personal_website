@@ -147,7 +147,9 @@ export default function ResearchExplorer({ view = 'depth' }: { view?: View }) {
       const boxes = Array.from(article.querySelectorAll<HTMLElement>('.research-figure'));
       let path = `M0 0H${a.width}V${a.height}H0Z`;
       for (const box of boxes) {
+        if (box.closest('details:not([open])')) continue;
         const rect = box.getBoundingClientRect();
+        if (rect.width <= 0 || rect.height <= 0) continue;
         const x = rect.left - a.left, y = rect.top - a.top;
         path += `M${x} ${y}h${rect.width}v${rect.height}h-${rect.width}Z`;
       }
@@ -161,8 +163,10 @@ export default function ResearchExplorer({ view = 'depth' }: { view?: View }) {
     observer.observe(article);
     article.querySelectorAll('.research-figure').forEach(box => observer.observe(box));
     window.addEventListener('resize', update);
+    article.addEventListener('toggle', update, true);
     return () => {
       observer.disconnect(); window.removeEventListener('resize', update);
+      article.removeEventListener('toggle', update, true);
       if (article.querySelector('.research-figure')) requestAnimationFrame(update);
       else { article.classList.remove('research-cutout'); article.style.removeProperty('--research-cutout-mask'); }
     };

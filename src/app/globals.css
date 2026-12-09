@@ -262,3 +262,9 @@
 @utility border-l-2 {
   border-left-width: 2px;
 }
+
+/* Size the series heading against its available width on desktop. */
+.writing-series-header { container-type: inline-size; }
+@media (min-width: 768px) {
+  .writing-series-title { font-size: min(var(--text-heading), 5.8cqw); }
+}

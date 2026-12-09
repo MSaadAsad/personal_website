@@ -1,0 +1,43 @@
+task,split,runs,condition,hops,accuracy_pct,source
+Comparison,final2,5,One-pass,1,99.7,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,One-pass,2,99.8,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,One-pass,3,93.8,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,One-pass,4,74.3,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,One-pass,5,53.6,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,One-pass,6,49.9,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 4 passes,1,99.7,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 4 passes,2,99.6,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 4 passes,3,96.7,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 4 passes,4,83.1,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 4 passes,5,60.9,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 4 passes,6,51.1,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 8 passes,1,99.9,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 8 passes,2,99.7,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 8 passes,3,97.3,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 8 passes,4,87.7,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 8 passes,5,65.5,Preprint Table 33; deduction-baselines REPORT.md
+Comparison,final2,5,Loop · 8 passes,6,55.0,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass,1,99.7,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass,2,98.9,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass,3,96.3,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass,4,89.7,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass,5,75.1,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass,6,61.2,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass · all blocks,1,99.9,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass · all blocks,2,99.6,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass · all blocks,3,98.7,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass · all blocks,4,92.4,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass · all blocks,5,78.5,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,One-pass · all blocks,6,66.2,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 4 passes,1,99.9,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 4 passes,2,99.8,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 4 passes,3,98.6,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 4 passes,4,95.5,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 4 passes,5,82.3,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 4 passes,6,67.4,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 8 passes,1,99.9,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 8 passes,2,99.8,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 8 passes,3,99.1,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 8 passes,4,97.4,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 8 passes,5,87.9,Preprint Table 33; deduction-baselines REPORT.md
+Deduction,final2,5,Loop · 8 passes,6,74.9,Preprint Table 33; deduction-baselines REPORT.md

@@ -1,0 +1,36 @@
+.comparison-task { border-top: 1px solid var(--color-concrete-600); border-bottom: 1px solid var(--color-concrete-600); padding: 1.4rem 0; }
+.comparison-hop-controls { align-items: center; gap: 1.1rem; }
+.comparison-hop-controls > span { font-size: .75rem; color: var(--color-concrete-700); }
+.comparison-hop-controls button { min-width: 1.8rem; }
+.comparison-question { display: flex; flex-wrap: wrap; align-items: baseline; gap: .6rem 1.8rem; margin: 1.5rem 0 1rem; }
+.comparison-task .comparison-question p { margin: 0; font: 600 clamp(.95rem, 2vw, 1.2rem)/1.6 var(--font-mono); }
+.comparison-question > span { color: var(--color-link-blue); font-size: .85rem; }
+.comparison-path-scroll { max-width: 100%; overflow-x: auto; padding-block: .7rem; }
+.comparison-path-scroll:focus-visible { outline: 2px solid var(--color-link-blue); outline-offset: 3px; }
+.comparison-task .comparison-path { display: flex; width: max-content; list-style: none; margin: 0; padding: 0; }
+.comparison-task .comparison-path li { display: flex; align-items: center; margin: 0; padding: 0; }
+.comparison-path-name { border: 1px solid var(--color-link-blue); padding: .6rem .9rem; color: var(--color-link-blue); font-size: .9rem; }
+.comparison-path-edge { display: grid; justify-items: center; width: 3rem; color: var(--color-link-blue); }
+.comparison-path-edge small { font: .6rem/1 var(--font-mono); }
+.comparison-path-edge > span { font-size: 1.6rem; line-height: 1; }
+.comparison-task .comparison-explanation { margin: .7rem 0 1.5rem; font: .75rem/1.7 var(--font-mono); }
+.comparison-context { border-top: 1px solid var(--color-concrete-600); padding-top: 1rem; }
+.comparison-context-heading { font-size: .7rem; color: var(--color-concrete-700); }
+.comparison-overview { display: block; width: 100%; height: auto; margin: .4rem 0 1.1rem; }
+.comparison-edge { stroke: var(--color-concrete-700); stroke-width: 1.2; }
+.comparison-node { fill: var(--color-concrete-700); }
+.comparison-edge.comparison-selected { stroke: var(--color-link-blue); stroke-width: 2.5; }
+.comparison-node.comparison-selected { fill: var(--color-link-blue); }
+.comparison-distractors { display: flex; gap: 1.2rem; align-items: center; margin: .8rem 0 1rem; color: var(--color-concrete-700); font-size: .8rem; }
+.comparison-prompt { margin-top: 1.3rem; }
+.comparison-prompt > summary { width: fit-content; color: var(--color-link-blue); font-size: .7rem; line-height: 1.7; cursor: pointer; }
+.comparison-prompt .stack-controls { margin-top: .8rem; }
+.comparison-task .comparison-prompt ul { list-style: none; margin: 1rem 0; padding: 0; }
+.comparison-task .comparison-prompt li { margin: .35rem 0; padding: 0; font: .75rem/1.7 var(--font-mono); color: var(--color-concrete-700); }
+.comparison-task .comparison-prompt li.comparison-relevant-fact { color: var(--color-link-blue); font-weight: 600; }
+.comparison-task .comparison-prompt-question { font: .8rem/1.7 var(--font-mono); }
+@media (max-width: 520px) {
+  .comparison-path-name { padding: .5rem .55rem; font-size: .75rem; }
+  .comparison-path-edge { width: 2rem; }
+  .comparison-hop-controls { gap: .7rem; }
+}

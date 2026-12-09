@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="440" viewBox="0 0 1200 440" role="img" aria-labelledby="title desc">
+ <title id="title">Three ways to add computation</title>
+ <desc id="desc">A direct model makes one forward pass. Test-time reasoning adds generated steps or tool calls. Architectural recurrence sends a hidden state through a shared block multiple times.</desc>
+ <defs>
+  <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#2e2e2c"/></marker>
+  <style>
+   text{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#2e2e2c}
+   .shadow{fill:#1f1f1e}
+   .card{fill:#b4b3b4;stroke:#2e2e2c;stroke-width:2}
+   .k{font-size:14px;font-weight:700;letter-spacing:1.2px;fill:#0000ee}
+   .h{font-size:21px;font-weight:700}
+   .b{font-size:15px;fill:#3f3e3b}
+   .node{fill:#e2e1dd;stroke:#2e2e2c;stroke-width:1.6}
+   .accent{fill:#0000ee;stroke:#2e2e2c;stroke-width:1.6}
+   .white{fill:#f2f2ef}
+   .arrow{fill:none;stroke:#2e2e2c;stroke-width:2.5;marker-end:url(#arrow)}
+   .loop{fill:none;stroke:#0000ee;stroke-width:2.8;marker-end:url(#arrow)}
+  </style>
+ </defs>
+ <rect width="1200" height="440" fill="#e2e1dd"/>
+ <text x="38" y="39" class="k">SAME GOAL · DIFFERENT COMPUTATION</text>
+
+ <rect x="45" y="72" width="350" height="314" class="shadow"/>
+ <rect x="34" y="61" width="350" height="314" class="card"/>
+ <text x="60" y="100" class="k">01 / ONE FORWARD PASS</text>
+ <text x="60" y="137" class="h">Direct model</text>
+ <rect x="60" y="177" width="94" height="48" class="node"/><text x="78" y="207" class="b">PROMPT</text>
+ <path d="M158 201H202" class="arrow"/>
+ <rect x="211" y="177" width="128" height="48" class="accent"/><text x="228" y="207" class="b white">MODEL ×1</text>
+ <path d="M275 232V267" class="arrow"/>
+ <text x="243" y="297" class="k">DECISION</text>
+ <text x="60" y="337" class="b">Fast, direct output from one</text>
+ <text x="60" y="359" class="b">forward evaluation.</text>
+
+ <rect x="434" y="72" width="350" height="314" class="shadow"/>
+ <rect x="423" y="61" width="350" height="314" class="card"/>
+ <text x="449" y="100" class="k">02 / TEST-TIME COMPUTE</text>
+ <text x="449" y="137" class="h">Reason or use tools</text>
+ <rect x="449" y="177" width="88" height="48" class="node"/><text x="464" y="207" class="b">PROMPT</text>
+ <path d="M541 201H565" class="arrow"/>
+ <rect x="574" y="177" width="144" height="48" class="accent"/><text x="589" y="207" class="b white">THINK / ACT</text>
+ <path d="M720 201C758 201 758 267 718 267" class="loop"/>
+ <rect x="574" y="244" width="144" height="45" class="node"/><text x="593" y="272" class="b">OBSERVE</text>
+ <path d="M572 266H548C528 266 530 233 573 218" class="arrow"/>
+ <text x="449" y="327" class="b">Adds generated steps, tool calls,</text>
+ <text x="449" y="349" class="b">or multiple model runs.</text>
+
+ <rect x="823" y="72" width="350" height="314" class="shadow"/>
+ <rect x="812" y="61" width="350" height="314" class="card"/>
+ <text x="838" y="100" class="k">03 / RECURRENT DEPTH</text>
+ <text x="838" y="137" class="h">Reuse a shared block</text>
+ <rect x="838" y="190" width="68" height="46" class="node"/><text x="849" y="219" class="b">STATE</text>
+ <path d="M910 213H934" class="arrow"/>
+ <rect x="943" y="178" width="144" height="66" class="accent"/>
+ <text x="965" y="204" class="b white">SHARED BLOCK</text><text x="963" y="226" class="b white">SAME WEIGHTS</text>
+ <path d="M1088 211C1140 211 1140 283 1088 283" class="loop"/>
+ <rect x="943" y="261" width="144" height="46" class="node"/><text x="955" y="290" class="b">UPDATED STATE</text>
+ <path d="M941 284H918C898 284 898 250 944 229" class="loop"/>
+ <text x="838" y="337" class="b">The hidden state changes as the</text>
+ <text x="838" y="359" class="b">model computes through the loop.</text>
+</svg>

@@ -1,0 +1,87 @@
+.jev-part-two-reference {
+  max-width: 48rem;
+  margin-bottom: 1.1rem;
+  scroll-margin-top: 6rem;
+  color: var(--color-concrete-800);
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.jev-part-two-link {
+  color: var(--color-link-blue);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.jev-part-two-math {
+  max-width: 48rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.loop-unit-block {
+  fill: var(--color-link-blue);
+  stroke: var(--color-link-blue);
+  stroke-width: 1;
+}
+.loop-unit-text {
+  fill: white;
+  font-size: 12px;
+}
+.loop-unit-label {
+  fill: var(--color-link-blue);
+  font-size: 13px;
+}
+.loop-trained-pass {
+  fill: none;
+  stroke: var(--color-concrete-700);
+  stroke-width: 1;
+}
+.loop-extra-pass {
+  fill: none;
+  stroke: var(--color-link-blue);
+  stroke-width: 1.3;
+  stroke-dasharray: 5 4;
+}
+.loop-study-figure .research-controls:empty {
+  display: none;
+}
+
+.loop-study-details {
+  margin-top: .7rem;
+  color: white;
+  font: .85rem/1.7 var(--font-serif);
+}
+.loop-study-details summary {
+  width: fit-content;
+  font: .65rem/1.6 var(--font-mono);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  cursor: pointer;
+}
+.loop-study-details div { max-width: 48rem; margin-top: .7rem; }
+.loop-prose-details {
+  max-width: 100%;
+  margin: 2rem 0;
+}
+.loop-prose-details > summary {
+  width: fit-content;
+  margin-bottom: 1rem;
+  color: var(--color-link-blue);
+  font: .75rem/1.7 var(--font-mono);
+  cursor: pointer;
+}
+.loop-prose-details > :is(p, .jev-part-two-reference) { max-width: 48rem; }
+
+.loop-hit-target { cursor: pointer; }
+.loop-hit-target:focus { outline: none; }
+.loop-hit-band { cursor: crosshair; }
+.loop-hover-guide { stroke: rgba(255,255,255,.55); stroke-width: 1.2; stroke-dasharray: 3 4; }
+.loop-reference-active { stroke-width: 2.6; }
+.loop-tooltip-heading { fill: #fff; font-size: 12px; font-weight: 700; }
+.loop-tooltip-label { fill: rgba(255,255,255,.86); font-size: 11.5px; }
+.loop-tooltip-value { fill: #fff; font-size: 11.5px; font-weight: 700; }
+.loop-layer-fade { animation: loopFadeIn 160ms ease-out; }
+@keyframes loopFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}

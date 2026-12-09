@@ -44,8 +44,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       // eslint-disable-next-line @next/next/no-img-element
       <img src={src} alt={alt ?? ''} className="max-w-full h-auto" />
     ),
-    a: ({ href, children }) => (
+    a: ({ href, children, ...props }) => (
       <a
+        {...props}
         href={href}
         className="text-[#0000EE] underline underline-offset-4 decoration-[#0000EE]/60 hover:decoration-[#0000EE] transition-colors duration-150"
         target={href?.startsWith('http') ? '_blank' : undefined}

@@ -26,8 +26,9 @@ export function slugify(text: string): string {
 }
 
 export function formatDate(dateString: string): string {
-  const date = new Date(dateString);
+  const date = new Date(`${dateString.slice(0, 10)}T00:00:00Z`);
   return date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     year: 'numeric',
     month: 'long',
     day: 'numeric',

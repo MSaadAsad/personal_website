@@ -1,0 +1,7 @@
+passes_k,trained_hops_accuracy_pct,unseen_hops_accuracy_pct,ms_per_question_batch16,peak_allocated_gib_max,runs,split,source
+1,97.6,71.9,22.9,8.85,5,deduction final2,Preprint Table 25
+2,98.6,75.8,26.3,8.89,5,deduction final2,Preprint Table 25
+4,99.4,81.7,33.2,8.89,5,deduction final2,Preprint Table 25
+8,99.6,86.7,46.9,8.89,5,deduction final2,Preprint Table 25
+12,99.4,85.6,60.6,8.89,5,deduction final2,Preprint Table 25
+16,96.0,72.8,74.2,8.89,5,deduction final2,Preprint Table 25

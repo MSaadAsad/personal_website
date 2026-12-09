@@ -1,0 +1,56 @@
+{
+  "architecture": {
+    "title": "One part of the model gets another turn",
+    "source": "Only blocks 9 to 12 repeat. The first pass is ungated; later passes use the learned gate. At eight passes, all eight applications share the same adapter weights and gate. This diagram is architectural, not a measured activation trajectory.",
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  },
+  "hops": {
+    "title": "The gain depends on the task and hop count",
+    "source": "Seed-mean accuracy; five training runs and 300 balanced questions per hop in each panel. Shading marks training hops 1 to 3. These are descriptive per-hop breakdowns of held-out evaluations, with no uncertainty bands. Sources: preprint Table 33 and deduction-baselines report.",
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  },
+  "runs": {
+    "title": "Every distinct run improves at eight passes",
+    "source": "Each dot is one distinct training run\u2019s eight-minus-four-pass gain at unseen hops 4 to 6, using identical weights. Three reused 4B comparison checkpoints enter only through final split 2. Values are published rounded per-run differences. The pooled mean and 95% t-interval are the preprint\u2019s post-hoc run-level analysis; settings are not 19 independent datasets. Sources: preprint Tables 18 and 23.",
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  },
+  "controls": {
+    "title": "Broader one-pass training recovers part of the gain",
+    "source": "Small points are five training runs per condition; vertical ticks are their means, with rounded published means printed at right. The panels have separate x-axis ranges. Four-pass and eight-pass loop rows use paired checkpoints. Dot spread is run variation, not a confidence interval. Sources: preprint Tables 15, 17 and the final2-confirmation report.",
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  },
+  "depth_cost": {
+    "title": "Eight helps. Sixteen is too much.",
+    "source": "Second deduction final split, five fresh training runs; the loop was trained at four passes. Accuracy sweep is secondary; the pre-declared four-versus-eight test is reported separately. Timing is measured on one A100 with microbatch 16, after one warmup batch. Values are milliseconds per question within batches, not single-request latency. Source: preprint Table 25.",
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  },
+  "mechanism": {
+    "title": "Later settling, then a downstream readout",
+    "source": "Exploratory comparison development analyses. Left: rounded mean settling count among questions that settle after pass 1, pooled across three runs; correctness must persist at all remaining evaluated counts through 12. Right: out-of-fold linear answer probes at the final prompt token, first-pass layer profile for one Loop checkpoint (seed 20261019). Near-chance linear readability does not show that a representation contains no answer information. Source: preprint Figure 5 and mechanism report.",
+    "formats": [
+      "png",
+      "svg",
+      "pdf"
+    ]
+  }
+}

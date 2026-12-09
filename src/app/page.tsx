@@ -3,6 +3,7 @@ import { Container } from '@/components/layout/Container';
 import { BrutalistCard } from '@/components/ui/BrutalistCard';
 import { listedProjects } from '@/content/data/projects';
 import { getAllWriting } from '@/lib/mdx';
+import { formatDate } from '@/lib/utils';
 
 export default function Home() {
   const featuredSlugs = [
@@ -14,7 +15,10 @@ export default function Home() {
     .map((slug) => listedProjects.find((p) => p.slug === slug)!)
     .filter(Boolean)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
-  const recentWriting = getAllWriting().slice(0, 3);
+  const allWriting = getAllWriting();
+  const decisionSlugs = ['loop-models-part-1', 'loop-models-part-2', 'loop-models-part-3'];
+  const latestDecisionPost = allWriting.find(post => decisionSlugs.includes(post.slug));
+  const recentWriting = allWriting.filter(post => !decisionSlugs.includes(post.slug) || post.slug === latestDecisionPost?.slug).slice(0, 3);
 
   return (
     <div className="relative">
@@ -118,11 +122,20 @@ export default function Home() {
                 </div>
               </div>
               <div className="space-y-0">
-                {recentWriting.map((post) => (
-                  <BrutalistCard
-                    key={post.slug}
-                    href={`/writing/${post.slug}`}
-                  >
+                {recentWriting.map((post) => decisionSlugs.includes(post.slug) ? (
+                  <BrutalistCard key="decision-models-series">
+                    <div className="flex flex-col md:flex-row md:items-baseline md:justify-between gap-3">
+                      <h3 className="font-mono text-sm font-semibold text-[#0000EE]">Looped Decision Models</h3>
+                      <span className="font-mono text-[0.6rem] text-concrete-700 tracking-wider shrink-0">{formatDate(post.date)}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-x-6 gap-y-2 mt-3 font-mono text-xs text-[#0000EE]">
+                      {decisionSlugs.map((slug, index) => (
+                        <Link key={slug} href={`/writing/${slug}`} className="underline underline-offset-4">Part {index + 1}</Link>
+                      ))}
+                    </div>
+                  </BrutalistCard>
+                ) : (
+                  <BrutalistCard key={post.slug} href={`/writing/${post.slug}`}>
                     <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3">
                       <div className="flex-1 min-w-0">
                         <h3 className="font-mono text-sm font-semibold text-[#0000EE]">
@@ -133,7 +146,7 @@ export default function Home() {
                         </p>
                       </div>
                       <span className="font-mono text-[0.6rem] text-concrete-700 tracking-wider shrink-0">
-                        {post.date}
+                        {formatDate(post.date)}
                       </span>
                     </div>
                   </BrutalistCard>

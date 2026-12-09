@@ -49,6 +49,7 @@ export default async function WritingDetailPage({ params }: { params: Promise<{ 
   if (!result) notFound();
 
   const { frontmatter, content } = result;
+  const seriesTitle = frontmatter.title.match(/^(Looped Decision Models) (Part \d+)$/);
   const headings = extractHeadings(content);
 
   let MDXContent;
@@ -74,15 +75,15 @@ export default async function WritingDetailPage({ params }: { params: Promise<{ 
       </Link>
 
       <article className="concrete-block concrete-edge p-8 md:p-10">
-        <header className={cn('mb-12 border-l-[6px] pl-8', categoryAccent[frontmatter.category])}>
+        <header className={cn('mb-12 border-l-[6px] pl-8', categoryAccent[frontmatter.category], seriesTitle && 'writing-series-header')}>
           <div className="flex items-center gap-4 mb-5 font-mono text-[0.65rem] text-concrete-700 tracking-wider">
             <span>{formatDate(frontmatter.date)}</span>
             {frontmatter.readingTime && (
               <span>{frontmatter.readingTime} min read</span>
             )}
           </div>
-          <h1 className="text-heading font-mono font-bold text-concrete-900 tracking-tight">
-            {frontmatter.title}
+          <h1 className={cn('text-heading font-mono font-bold text-concrete-900 tracking-tight', seriesTitle && 'writing-series-title')}>
+            {seriesTitle ? <>{seriesTitle[1]} <span className="whitespace-nowrap">{seriesTitle[2]}</span></> : frontmatter.title}
           </h1>
           {frontmatter.seriesLabel && (
             <p className="mt-3 font-mono text-sm font-semibold text-link-blue">
