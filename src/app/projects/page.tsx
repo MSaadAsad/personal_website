@@ -1,6 +1,6 @@
 import { Container } from '@/components/layout/Container';
 import { ProjectList } from '@/components/projects/ProjectList';
-import { projects } from '@/content/data/projects';
+import { listedProjects } from '@/content/data/projects';
 
 export const metadata = {
   title: 'Projects',
@@ -8,7 +8,7 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  const sortedProjects = [...projects].sort((a, b) => {
+  const sortedProjects = [...listedProjects].sort((a, b) => {
     const aTime = Date.parse(a.date);
     const bTime = Date.parse(b.date);
 

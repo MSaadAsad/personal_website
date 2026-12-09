@@ -20,6 +20,7 @@ export function generateMetadata({ params }: { params: Promise<{ slug: string }>
     return {
       title: project.title,
       description: project.description,
+      robots: project.listed === false ? { index: false } : undefined,
     };
   });
 }

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { Container } from '@/components/layout/Container';
 import { BrutalistCard } from '@/components/ui/BrutalistCard';
-import { projects } from '@/content/data/projects';
+import { listedProjects } from '@/content/data/projects';
 import { getAllWriting } from '@/lib/mdx';
 
 export default function Home() {
@@ -11,7 +11,7 @@ export default function Home() {
     'two-berts-one-stone',
   ];
   const featuredProjects = featuredSlugs
-    .map((slug) => projects.find((p) => p.slug === slug)!)
+    .map((slug) => listedProjects.find((p) => p.slug === slug)!)
     .filter(Boolean)
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
   const recentWriting = getAllWriting().slice(0, 3);

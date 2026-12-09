@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next';
 import { getPublishedWritingSlugs } from '@/lib/mdx';
-import { projects } from '@/content/data/projects';
+import { listedProjects } from '@/content/data/projects';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://saad.dev';
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const projectPages = projects.map((project) => ({
+  const projectPages = listedProjects.map((project) => ({
     url: `${baseUrl}/projects/${project.slug}`,
     lastModified: new Date(),
   }));

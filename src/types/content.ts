@@ -15,6 +15,7 @@ export interface WritingFrontmatter {
 
 export interface Project {
   slug: string;
+  listed?: boolean;
   title: string;
   date: string;
   description: string;

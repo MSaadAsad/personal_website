@@ -33,6 +33,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'indus-atlas',
+    listed: false,
     title: 'Indus Atlas',
     date: '2026-06-04',
     description: 'Mapping historical sources about Pakistan’s past.',
@@ -95,3 +96,5 @@ export const projects: Project[] = [
     repoUrl: 'https://github.com/MSaadAsad/peano-axiom',
   },
 ] satisfies Project[];
+
+export const listedProjects = projects.filter((project) => project.listed !== false);
