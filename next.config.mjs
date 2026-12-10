@@ -2,12 +2,13 @@ import createMDX from '@next/mdx';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
 import remarkNumberHeadings from './src/lib/heading-numbering.mjs';
+import remarkOptimizedImages from './src/lib/remark-optimized-images.mjs';
 import rehypeKatex from 'rehype-katex';
 
 const withMDX = createMDX({
   extension: /\.mdx?$/,
   options: {
-    remarkPlugins: [remarkGfm, remarkMath, remarkNumberHeadings],
+    remarkPlugins: [remarkGfm, remarkMath, remarkNumberHeadings, remarkOptimizedImages],
     rehypePlugins: [rehypeKatex],
   },
 });
@@ -16,8 +17,10 @@ const withMDX = createMDX({
 const nextConfig = {
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
   images: {
-    formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
+    loader: 'custom',
+    loaderFile: './src/lib/image-loader.ts',
+    deviceSizes: [640, 960, 1280, 1920],
+    imageSizes: [160, 320, 480],
   },
   async redirects() {
     return [
@@ -83,6 +86,10 @@ const nextConfig = {
   },
   async headers() {
     return [
+      {
+        source: '/assets/optimized/:path*',
+        headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+      },
       {
         source: '/projects/lahore-neighbourhoods/map/data/:path*',
         headers: [

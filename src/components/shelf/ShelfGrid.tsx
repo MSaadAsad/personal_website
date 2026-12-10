@@ -58,9 +58,9 @@ export function ShelfGrid({ items }: { items: ShelfItem[] }) {
         </div>
       ) : (
         <div id="shelf-results" className="grid grid-cols-1 gap-0 md:grid-cols-2 lg:grid-cols-3">
-          {filtered.map((item) => (
+          {filtered.map((item, index) => (
             <div key={item.id} className="min-w-0" style={{ backgroundColor: 'var(--color-concrete-block)' }}>
-              <ShelfItemCard item={item} />
+              <ShelfItemCard item={item} priority={index < 3} />
             </div>
           ))}
           {mdFiller && (

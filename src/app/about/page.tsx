@@ -1,4 +1,5 @@
 import { Container } from '@/components/layout/Container';
+import { OptimizedImage } from '@/components/ui/OptimizedImage';
 
 export const metadata = {
   title: 'About',
@@ -199,9 +200,10 @@ export default function AboutPage() {
 
           <aside className="space-y-8">
             <div className="aspect-[3/4] max-w-[280px] mx-auto md:max-w-none concrete-block concrete-edge overflow-hidden">
-              <img
+              <OptimizedImage
                 src="/assets/about-photo.jpg"
                 alt="Saad Asad portrait"
+                sizes="(min-width: 768px) 320px, 280px"
                 className="h-full w-full object-cover"
               />
             </div>

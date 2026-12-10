@@ -1,16 +1,21 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { ShelfItem as ShelfItemType } from '@/types/content';
 
-export function ShelfItemCard({ item }: { item: ShelfItemType }) {
+export function ShelfItemCard({ item, priority = false }: { item: ShelfItemType; priority?: boolean }) {
   const content = (
     <>
       <div className="aspect-[4/3] bg-concrete-300/70 border-b border-concrete-700/50 shadow-[inset_0_3px_10px_rgba(46,46,44,0.28),inset_0_-1px_4px_rgba(255,255,255,0.2)] flex items-center justify-center p-3">
         {item.coverImage ? (
-          <div className="h-[92%] aspect-[2/3] max-w-full overflow-hidden border-2 border-concrete-900/70 bg-concrete-200 shadow-[0_5px_10px_rgba(46,46,44,0.22)]">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={item.coverImage}
+          <div className="relative h-[92%] aspect-[2/3] max-w-full overflow-hidden border-2 border-concrete-900/70 bg-concrete-200 shadow-[0_5px_10px_rgba(46,46,44,0.22)]">
+            <Image
+              src={item.coverAsset?.src ?? item.coverImage}
               alt={item.title}
+              fill
+              preload={priority}
+              sizes="(min-width: 1024px) 180px, (min-width: 768px) 28vw, 55vw"
+              placeholder={item.coverAsset ? 'blur' : 'empty'}
+              blurDataURL={item.coverAsset?.blurDataURL}
               className="h-full w-full object-cover"
             />
           </div>

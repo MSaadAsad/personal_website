@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { OptimizedImage } from '@/components/ui/OptimizedImage';
 
 const photos = {
   pond: ['padhar-pond.jpg', 'Chappar near Padhar'],
@@ -35,7 +36,7 @@ export function FortPhotos({ images }: { images: FortPhotoId[] }) {
         const src = `/assets/writing/bhimber-forts/${file}`;
         return <figure key={id} className={photoRatios[id] < 1 ? "fort-photo-portrait" : undefined}>
           <a href={src} target="_blank" rel="noopener noreferrer" aria-label={`Open photograph: ${caption}`}>
-            <img src={src} alt={caption} loading="lazy" style={shared ? { aspectRatio: shared, objectFit: "cover" } : undefined} />
+            <OptimizedImage src={src} alt={caption} sizes={images.length > 1 ? '(min-width: 768px) 480px, 92vw' : '(min-width: 1024px) 960px, 92vw'} className="w-full h-auto" style={shared ? { aspectRatio: shared, objectFit: "cover" } : undefined} />
           </a>
           <figcaption>{caption}</figcaption>
         </figure>;

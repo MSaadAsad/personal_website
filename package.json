@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "build": "node scripts/prepare-images.mjs && next build --webpack",
+    "images:prepare": "node scripts/prepare-images.mjs",
     "start": "next start",
     "lint": "next lint"
   },
@@ -45,6 +46,7 @@
     "rehype-autolink-headings": "^7.1.0",
     "rehype-pretty-code": "^0.14.1",
     "rehype-slug": "^6.0.0",
+    "sharp": "^0.34.5",
     "shiki": "^3.22.0",
     "tailwindcss": "^4.1.18",
     "typescript": "^5.9.3"

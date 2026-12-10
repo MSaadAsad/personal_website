@@ -1,0 +1,16 @@
+{
+  "/assets/homepage-background.webp": {
+    "src": "/assets/optimized/assets-homepage-background.1531w.36e8786e2478.webp",
+    "width": 1531,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRkYAAABXRUJQVlA4IDoAAADQAQCdASoQAAsAA8BgJbACdAEJURZQkAD+zf345unfOYyGBoTuZ07tgqbTSsvx/O+1UsybiICEQAAA",
+    "animated": false
+  },
+  "/assets/site-background.webp": {
+    "src": "/assets/optimized/assets-site-background.1536w.f5e23a488814.webp",
+    "width": 1536,
+    "height": 1024,
+    "blurDataURL": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAAAwAgCdASoQAAsAA8BgJbACdAEQzUqQYGZMAAD+vILDnuYVPYf/umLcwqy6TLYnc6krj6YitgdF9SyB2iAv/ot0T2m0S1wVeu4d4X/3jbnM0ZRkHmrkdejPwNOAAA==",
+    "animated": false
+  }
+}

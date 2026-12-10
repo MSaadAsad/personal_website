@@ -4,9 +4,10 @@ import { usePathname } from 'next/navigation';
 import { useEffect } from 'react';
 import { preload } from 'react-dom';
 import { cn } from '@/lib/utils';
+import backgrounds from '@/generated/background-images.json';
 
-const homeBackground = '/assets/homepage-background.webp';
-const siteBackground = '/assets/site-background.webp';
+const homeBackground = backgrounds['/assets/homepage-background.webp'].src;
+const siteBackground = backgrounds['/assets/site-background.webp'].src;
 
 export function BodyShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -53,7 +54,7 @@ export function BodyShell({ children }: { children: React.ReactNode }) {
     <div
       className="min-h-screen"
       style={isHome ? {
-        backgroundImage: "url('/assets/homepage-background.webp')",
+        backgroundImage: `url('${homeBackground}')`,
         backgroundRepeat: 'no-repeat',
         backgroundSize: 'cover',
         backgroundPosition: 'top center',
@@ -61,7 +62,7 @@ export function BodyShell({ children }: { children: React.ReactNode }) {
         backgroundBlendMode: 'multiply',
       } : undefined}
     >
-      <div className={cn(!isHome && 'grid-overlay', 'min-h-screen')}>
+      <div className={cn(!isHome && 'grid-overlay', 'min-h-screen')} style={!isHome ? { backgroundImage: `url('${siteBackground}')` } : undefined}>
         {children}
       </div>
     </div>

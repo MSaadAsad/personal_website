@@ -1,3 +1,5 @@
+import type { ImageAsset } from './images';
+
 export interface WritingFrontmatter {
   seriesLabel?: string;
   contentWidth?: 'wide';
@@ -24,6 +26,7 @@ export interface Project {
   url?: string;
   repoUrl?: string;
   image?: string;
+  imageAsset?: ImageAsset;
 }
 
 export interface TimelineMoment {
@@ -45,6 +48,7 @@ export interface ShelfItem {
   year: number;
   consumedOn?: string;
   coverImage?: string;
+  coverAsset?: ImageAsset;
   url?: string;
   reviewSlug?: string;
   tags: string[];

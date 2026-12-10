@@ -1,6 +1,7 @@
 import { Container } from '@/components/layout/Container';
 import { ProjectList } from '@/components/projects/ProjectList';
 import { listedProjects } from '@/content/data/projects';
+import { getImageAsset } from '@/lib/images';
 
 export const metadata = {
   title: 'Projects',
@@ -8,7 +9,10 @@ export const metadata = {
 };
 
 export default function ProjectsPage() {
-  const sortedProjects = [...listedProjects].sort((a, b) => {
+  const sortedProjects = listedProjects.map((project) => ({
+    ...project,
+    imageAsset: project.image ? getImageAsset(project.image, true) : undefined,
+  })).sort((a, b) => {
     const aTime = Date.parse(a.date);
     const bTime = Date.parse(b.date);
 

@@ -1,6 +1,7 @@
 import { Container } from '@/components/layout/Container';
 import { ShelfGrid } from '@/components/shelf/ShelfGrid';
 import { shelf } from '@/content/data/shelf';
+import { getImageAsset } from '@/lib/images';
 
 export const metadata = {
   title: 'Shelf',
@@ -8,6 +9,10 @@ export const metadata = {
 };
 
 export default function ShelfPage() {
+  const items = shelf.map((item) => ({
+    ...item,
+    coverAsset: item.coverImage ? getImageAsset(item.coverImage, true) : undefined,
+  }));
   return (
     <Container className="pt-10 pb-16 md:pt-12 md:pb-20 min-h-screen">
       <div className="concrete-block concrete-edge concrete-header">
@@ -22,7 +27,7 @@ export default function ShelfPage() {
         </div>
       </div>
       <div className="concrete-block concrete-edge overflow-hidden" style={{ backgroundColor: 'transparent', backgroundImage: 'none', borderColor: 'rgba(74,74,72,1)', boxShadow: '0 16px 22px rgba(46,46,44,0.28)' }}>
-        <ShelfGrid items={shelf} />
+        <ShelfGrid items={items} />
       </div>
     </Container>
   );

@@ -1,6 +1,7 @@
 import type { MDXComponents } from 'mdx/types';
 import React from 'react';
 import { slugify } from '@/lib/utils';
+import { OptimizedImage } from '@/components/ui/OptimizedImage';
 
 function extractText(children: React.ReactNode): string {
   if (typeof children === 'string') return children;
@@ -14,6 +15,7 @@ function extractText(children: React.ReactNode): string {
 
 export function useMDXComponents(components: MDXComponents): MDXComponents {
   return {
+    OptimizedImage,
     h1: ({ children }) => (
       <h1 className="font-mono text-3xl font-bold tracking-tight text-concrete-900 mb-8 mt-14">
         {children}
@@ -40,10 +42,9 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
         {children}
       </p>
     ),
-    img: ({ src, alt }) => (
-      // eslint-disable-next-line @next/next/no-img-element
-      <img src={src} alt={alt ?? ''} className="max-w-full h-auto" />
-    ),
+    img: ({ src, alt, className, ...props }) => typeof src === 'string'
+      ? <OptimizedImage {...props} src={src} alt={alt ?? ''} className={className ?? 'max-w-full h-auto'} />
+      : null,
     a: ({ href, children, ...props }) => (
       <a
         {...props}
