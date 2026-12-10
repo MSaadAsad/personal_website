@@ -4,7 +4,6 @@ import { BrutalistCard } from '@/components/ui/BrutalistCard';
 import { listedProjects } from '@/content/data/projects';
 import { getAllWriting } from '@/lib/mdx';
 import { formatDate } from '@/lib/utils';
-import { OptimizedImage } from '@/components/ui/OptimizedImage';
 
 export default function Home() {
   const featuredSlugs = [
@@ -29,12 +28,12 @@ export default function Home() {
         <section className="flex items-center pt-16 pb-0">
           <Container>
             <div className="flex flex-col items-center text-center">
-              <OptimizedImage
+              <img
                 src="/assets/c.png"
                 alt="Pixel hero artwork"
-                preload
-                sizes="(min-width: 480px) 384px, 90vw"
-                className="w-full h-auto max-w-sm drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
+                fetchPriority="high"
+                loading="eager"
+                className="w-full max-w-sm drop-shadow-[0_2px_12px_rgba(0,0,0,0.35)]"
               />
               <h1 className="mt-7 mb-2 font-mono text-[0.9rem] text-concrete-200 tracking-[0.3em]">
                 M. SAAD ASAD
